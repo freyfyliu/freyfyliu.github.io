@@ -52,7 +52,7 @@
 
   function webgl(G, img) {
     var c = document.createElement('canvas');
-    var gl = c.getContext('webgl', { premultipliedAlpha: false, alpha: true, antialias: false });
+    var gl = c.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
     if (!gl) return false;
     var vs = 'attribute vec2 p;varying vec2 uv;void main(){uv=p*0.5+0.5;uv.y=1.0-uv.y;gl_Position=vec4(p,0.0,1.0);}';
     var fs = [
@@ -81,7 +81,7 @@
       '  col.rgb *= 1.0 - 0.75*env*band;',                            // strokes darken where the crest passes (white stays white)
       '  col.a *= 1.0 - 0.4*env*(1.0-band);',                       // and lighten a little in between
       '  if(s.x<0.0||s.y<0.0||s.x>1.0||s.y>1.0) col=vec4(0.0);',
-      '  gl_FragColor=col;',
+      '  gl_FragColor=vec4(col.rgb*col.a,col.a);',   // premultiplied output: transparent areas stay truly transparent on iOS Safari
       '}'].join('\n');
     function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
     var v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
@@ -93,6 +93,7 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.clearColor(0, 0, 0, 0);
     try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); } catch (e) { return false; }
     if (gl.getError() !== gl.NO_ERROR) return false;
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -115,7 +116,7 @@
       if (!visible) return;
       size();
       gl.uniform1f(U.t, (now - t0) / 1000);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);

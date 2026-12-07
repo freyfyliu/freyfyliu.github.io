@@ -285,7 +285,8 @@ ul.press { margin: 0; padding-left: 1.2em; line-height: 1.7; }
   .cols > .side { order: -1; align-self: stretch; }
   .research-page .cols > .side .sticky-fig { display: none; }
   .home { min-height: 0; }
-  .home-galaxy { position: relative; left: auto; top: auto; margin: 6px auto -24vw; }
+  .home-galaxy { position: relative; left: auto; top: auto; margin: 6px auto 18px; }   /* no overlap with the name below */
+  .home-galaxy canvas { mix-blend-mode: multiply; }   /* any white in the animation melts into the page */
   .home-top { flex-direction: column; }
   .pano-wrap { margin-top: 0; padding: 0; }
   .obs-pano { margin: 24px -20px 50px; }
