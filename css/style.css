@@ -1,0 +1,322 @@
+/* Feng-Yuan "Frey" Liu — personal website, demo 0.0.8 */
+/* fonts are bundled locally so the site also works offline. Cormorant runs small, so it is scaled up 112% to sit evenly with the Chinese. */
+@font-face { font-family: "Cormorant"; font-style: normal; font-weight: 300 700; font-display: swap; size-adjust: 112%; src: url(../assets/fonts/cormorant-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant"; font-style: normal; font-weight: 300 700; font-display: swap; size-adjust: 112%; src: url(../assets/fonts/cormorant-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant"; font-style: italic; font-weight: 300 700; font-display: swap; size-adjust: 112%; src: url(../assets/fonts/cormorant-italic-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant"; font-style: italic; font-weight: 300 700; font-display: swap; size-adjust: 112%; src: url(../assets/fonts/cormorant-italic-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* 京華老宋体 (KingHwa_OldSong, by TerryWang 王廷瑞), subset to the characters the site uses */
+@font-face { font-family: "KingHwa OldSong"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/kinghwa-subset.woff2) format("woff2"); }
+/* 0.0.6: the same font, limited to CJK characters and placed first in the stack, so Chinese inside italic English-styled text gets a synthetic slant (Chrome only slants the first-listed family) */
+@font-face { font-family: "KingHwa CJK"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/kinghwa-subset.woff2) format("woff2"); unicode-range: U+2E80-2FFF, U+3000-303F, U+3040-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF; }
+:root {
+  --ink: #141414;
+  --grey: #8a8a8a;
+  --rule: #c9c9c9;
+  --paper: #fff;
+  --serif: "KingHwa CJK", "Cormorant", "KingHwa OldSong", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --gutter: clamp(20px, 7vw, 132px);
+  --top: 38px;
+  --name-w: 232px;
+  --fs: 15px;   /* text size: medium (default) */
+  --kw: 1;       /* text-column width factor */
+  --lh: 1.8;
+}
+/* text sizes: small 13 / medium 15 (default) / large 17. Larger text first widens the text column (by the same factor, at most 20%),
+   the rest flows down into the space below; the right-hand column and its images stay put. */
+html[data-size="s"] { --fs: 13px; }
+html[data-size="l"] { --fs: 17px; --kw: 1.1333; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: var(--fs); line-height: var(--lh);
+  -webkit-font-smoothing: antialiased; letter-spacing: .005em;
+}
+/* Chinese uses the same size and line height so switching language does not shift the layout */
+html[data-lang="zh"] body { letter-spacing: .03em; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: #9a9a9a; transition: color .25s, text-decoration-color .25s; }
+a:hover { color: var(--grey); text-decoration-color: var(--grey); }
+p { margin: 0 0 3.6em; margin: 0 0 2lh; }   /* two blank lines between paragraphs */
+.justify p { text-align: justify; hyphens: auto; }
+html[data-lang="zh"] .justify p { hyphens: none; }
+b, strong { font-weight: 600; }
+
+/* language */
+html:not([data-lang="zh"]) .zh { display: none !important; }
+html[data-lang="zh"] .en { display: none !important; }
+
+.corner { position: fixed; right: var(--gutter); bottom: 20px; z-index: 50; display: flex; align-items: flex-end; gap: 8px; }
+.lang-toggle, .size-toggle > button {
+  border: 1px solid var(--ink); background: var(--paper);
+  padding: 2px 10px; font-size: 13px; line-height: 1.5; user-select: none; letter-spacing: 0; font-family: var(--serif);
+}
+.size-toggle { position: relative; }
+.size-toggle > button { cursor: pointer; color: var(--ink); padding: 2px 8px; }
+.size-toggle > button:focus-visible { outline: 1px dotted var(--ink); }
+.size-menu { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); border: 1px solid var(--ink); background: var(--paper);
+  display: flex; flex-direction: column; align-items: center; padding: 4px 0; line-height: 1.25; }
+.size-menu[hidden] { display: none; }
+.size-menu button { all: unset; cursor: pointer; color: var(--grey); padding: 2px 10px; font-family: var(--serif); }
+.size-menu button[aria-pressed="true"], .size-menu button:hover { color: var(--ink); }
+.size-menu button:focus-visible { outline: 1px dotted var(--ink); }
+.size-menu [data-size="l"] { font-size: 18px; } .size-menu [data-size="m"] { font-size: 15px; } .size-menu [data-size="s"] { font-size: 12px; }
+.lang-toggle button { all: unset; cursor: pointer; color: var(--grey); padding: 0 2px; }
+.lang-toggle button[aria-pressed="true"] { color: var(--ink); }
+.lang-toggle button:focus-visible { outline: 1px dotted var(--ink); }
+.lang-toggle .sep { color: var(--ink); padding: 0 4px; }
+
+/* page shell: name sits at the same spot on every page */
+.page { max-width: 1900px; margin: 0 auto; padding: var(--top) var(--gutter) 110px; }
+.masthead { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; margin-bottom: 22px; }
+.masthead .name, .home-intro .name { display: block; width: var(--name-w); transition: opacity .25s; }
+.masthead .name:hover, .home-intro .name:hover { opacity: .55; }
+.page-title { font-size: 21px; font-weight: normal; margin: 0; line-height: 1.3; letter-spacing: .01em; }
+.page-title a { text-decoration: none; }
+.page-title a:hover { color: var(--grey); }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .744fr); gap: clamp(48px, 10vw, 200px); align-items: start; }
+.cols > .main { width: calc(100% * var(--kw)); max-width: calc(760px * var(--kw)); }
+.side { text-align: right; }
+.side .parent-nav { font-size: 15px; }   /* fixed, so the images below it do not move when the text size changes */
+.caption { font-style: italic; text-align: right; font-size: calc(var(--fs) * 0.9); margin-top: 12px; line-height: 1.6; color: #3a3a3a; }
+.figure-right img { margin-left: auto; }
+.tbu { color: var(--grey); }
+.lead-title { font-weight: 600; margin: 0 0 1.2em; }
+.meta-lines { margin: 0 0 2em; }
+
+/* right-hand parent / sibling navigation */
+.parent-nav { text-align: right; margin-bottom: 40px; }
+.parent-nav ul { list-style: none; margin: 0; padding: 0; line-height: 1.7; }
+.parent-nav a { text-decoration: none; color: var(--grey); }
+.parent-nav a[aria-current="true"], .parent-nav a:hover { color: var(--ink); }
+
+/* ---------- home ---------- */
+.home { position: relative; min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.home-galaxy { position: absolute; left: 1.5vw; top: 1vh; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.6s ease; }
+.home-galaxy.ready { opacity: 1; }
+.home-galaxy canvas, .home-galaxy img { width: 100%; height: 100%; display: block; }
+.home-top { position: relative; z-index: 2; flex: 1; display: flex; justify-content: flex-end; padding: var(--top) var(--gutter) 0; }
+.home-intro { text-align: right; max-width: calc(560px * var(--kw)); display: flex; flex-direction: column; align-items: flex-end; }
+.home-intro .welcome { margin: 26px 0 0; }
+.home-intro .welcome p { margin: 0; }
+.home-intro .news { margin: 18px 0 0; }
+.toc { margin-top: 28px; }
+.toc .toc-title img { width: 74px; margin-left: auto; }
+.toc ul { list-style: none; margin: 8px 0 0; padding: 0; line-height: 1.58; }
+.toc li a { text-decoration: none; display: inline-block; transition: transform .3s, color .25s; }
+.toc li a:hover { color: var(--grey); transform: translateX(-6px); }
+
+.pano-wrap { position: relative; z-index: 1; padding: 0 calc(var(--gutter) * .75); margin-top: 6px; }
+.pano-scroll { position: relative; }
+.pano { position: relative; width: 100%; aspect-ratio: 7680 / 1623; cursor: default; }
+.pano.is-hot { cursor: pointer; }
+.pano img {
+  position: absolute; max-width: none; pointer-events: none; user-select: none; -webkit-user-drag: none;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .5s, opacity .5s;
+}
+.pano.has-hover img { opacity: .5; }
+.pano img.lift { opacity: 1; transform: translateY(-7%); filter: drop-shadow(0 12px 10px rgba(0,0,0,.2)); }
+.pano a.hit { position: absolute; outline: none; }
+.pano a.hit:focus-visible { outline: 1px dotted var(--ink); }
+.pano-tip {
+  position: absolute; z-index: 5; pointer-events: none; white-space: nowrap;
+  font-style: italic; font-size: calc(var(--fs) * 0.9); background: rgba(255,255,255,.92); padding: 0 6px;
+  transform: translate(-50%, -130%); opacity: 0; transition: opacity .2s;
+}
+.pano-tip.show { opacity: 1; }
+.im-here { position: absolute; top: 100%; transform: translateX(-50%); text-align: center; font-size: calc(var(--fs) * 0.9); line-height: 1.4; margin-top: 4px; white-space: nowrap; }
+.im-here::before { content: ""; display: block; width: 1px; height: 10px; background: var(--ink); margin: 0 auto 3px; }
+.home-foot { height: 66px; }
+.swipe-hint { display: none; }
+.hint-tap { display: none; }
+body.home-body { position: relative; }
+.home-body .corner { position: absolute; bottom: 22px; }
+
+/* observations landing reuses the panorama */
+.obs-pano { margin: 30px calc(var(--gutter) * -.55) 70px; }
+
+.about-photos figure[hidden] { display: none; }
+
+/* ---------- research ---------- */
+.subtabs { position: sticky; top: 0; z-index: 10; background: var(--paper); padding: 16px 0 0; margin-bottom: 34px; font-size: calc(var(--fs) * 0.9333); }
+.subtabs nav { border-bottom: 1px solid var(--grey); padding-bottom: 6px; display: flex; flex-wrap: wrap; }
+.subtabs a { text-decoration: none; color: var(--grey); }
+.subtabs a[aria-current="true"] { color: var(--ink); }
+.subtabs a:hover { color: var(--ink); }
+.subtabs .bar { color: var(--grey); padding: 0 8px; }
+.research-page .cols { align-items: stretch; }
+.sticky-fig { position: sticky; top: 120px; }
+.fig-stack { position: relative; }
+.fig-stack figure { margin: 0; transition: opacity 1s ease; }
+.fig-stack figure + figure { position: absolute; inset: 0; }
+.fig-stack figure:not(.on) { opacity: 0; pointer-events: none; }
+.inline-fig { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; margin: 0 0 2.4em; }
+.inline-fig .caption { text-align: justify; margin: 0; }
+html[data-lang="zh"] .inline-fig .caption { text-align: left; }
+.panel[hidden] { display: none; }
+.mobile-fig { display: none; }
+
+/* ---------- publications ---------- */
+.year { font-size: calc(var(--fs) + 2px); font-weight: 600; margin: 2.2em 0 1em; }
+.pub-tabs { text-align: center; color: var(--grey); margin: 2.2em 0 0; }
+.pub-tabs span.rule { display: inline-block; border-bottom: 1px solid var(--rule); padding: 0 18px 4px; }
+.pub-tabs button { all: unset; cursor: pointer; color: var(--grey); }
+.pub-tabs button[aria-pressed="true"], .pub-tabs button:hover { color: var(--ink); }
+.pub-tabs button:focus-visible { outline: 1px dotted var(--ink); }
+.pub-tabs .bar { padding: 0 8px; }
+.pub-list[hidden] { display: none; }
+.toggle-all { all: unset; cursor: pointer; color: var(--grey); }
+.toggle-all.on, .toggle-all:hover { color: var(--ink); }
+.toggle-all:focus-visible { outline: 1px dotted var(--ink); }
+.publications-page .cols { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+.paper { margin: 0 0 1.4em; }
+.paper summary { cursor: pointer; list-style: none; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: #9a9a9a; }
+.paper summary::-webkit-details-marker { display: none; }
+.paper summary:hover { color: var(--grey); }
+.paper .detail { margin: 12px 0 0 1.6em; padding: 12px 18px; border: 1px solid var(--rule); font-size: calc(var(--fs) * 0.9333); animation: drop .35s ease; }
+.paper .detail div + div { margin-top: 6px; }
+.paper .detail .links span { margin-right: 2em; white-space: nowrap; display: inline-block; }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- cv ---------- */
+.cv-frame { width: 100%; height: min(84vh, 1000px); border: 1px solid var(--ink); background: #f6f6f6; }
+.updated { margin: 0 0 12px; }
+.poster-frame { height: auto; aspect-ratio: 3370 / 2384; }
+
+/* telescope / programme pages */
+.scope-hero img { max-height: 624px; width: auto; margin-left: auto; }
+.pager { display: flex; justify-content: space-between; margin-top: 50px; font-size: calc(var(--fs) * 0.9333); }
+.two-figs { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; margin: 0 0 2.4em; }
+.two-figs .caption { text-align: left; margin: 0; }
+ol.goals { margin: -1em 0 2em; padding-left: 1.4em; }
+
+/* page fade-in */
+@media (prefers-reduced-motion: no-preference) {
+  body { animation: fadein .6s ease both; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+@media (hover: none) { .hint-hover { display: none; } .hint-tap { display: inline; } }
+
+
+/* ---------- 0.0.3: news, grouped contents, stats, media ---------- */
+.script-title { font-family: inherit; font-style: italic; font-weight: 600; font-size: 25px; line-height: 1; margin: 0; letter-spacing: .01em; }
+html[data-lang="zh"] .script-title { font-size: 21px; }
+.news-block ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.news-block li { margin: 0 0 14px; line-height: 1.45; }
+.news-block .news-date { display: block; color: var(--grey); font-size: 13px; letter-spacing: .02em; }
+.side .news-block { margin-top: 44px; }
+.side .news-block ul { margin-left: auto; max-width: 260px; }
+.home-intro .news { font-style: italic; }
+.home-lower { display: flex; justify-content: flex-end; align-items: flex-start; gap: clamp(28px, 2.8vw, 44px); margin-top: 30px; width: 100%; }
+.home-lower .toc { margin-top: 0; }
+.home-news { text-align: left; width: max-content; max-width: 404px; flex: none; }
+.home-lower .script-title, .toc .toc-title { height: 26px; display: flex; align-items: flex-end; }
+.toc .toc-title { justify-content: flex-end; }
+.toc .toc-title img { margin-bottom: 3px; }
+.toc ul + ul { margin-top: 14px; }
+.toc ul:first-of-type { margin-top: 10px; }
+.stats { display: flex; gap: clamp(28px, 5vw, 70px); margin: 0 0 2.2em; text-align: center; }
+.stats > div { display: flex; flex-direction: column; align-items: center; }
+.stat-n { font-size: 30px; line-height: 1.1; letter-spacing: .02em; }
+.stat-l { font-size: calc(var(--fs) * .9); line-height: 1.35; margin-top: 4px; }
+.nav-head { font-style: italic; color: var(--ink); margin: 0 0 6px; }
+.wide-fig { margin: 1.6em 0 2em; }
+.wide-fig img { width: 100%; }
+.wide-fig .caption { text-align: left; }
+.story { margin: 0 0 2.4em; }
+.story-title { font-weight: 600; margin: 0 0 .6em; }
+ul.press { margin: 0; padding-left: 1.2em; line-height: 1.7; }
+@media (max-width: 820px) {
+  .home-lower { flex-direction: column-reverse; align-items: flex-end; gap: 28px; }
+  .home-news { width: auto; text-align: right; }
+  .home-news .script-title { justify-content: flex-end; }
+  .stats { justify-content: center; }
+}
+
+
+/* ---------- 0.0.5 ---------- */
+.research-page [data-panel="overview"] p, .landing main p { margin-bottom: 1lh; }
+@media (min-width: 821px) { .research-page [data-panel="overview"] { padding-top: 66px; } }
+
+/* ---------- 0.0.4 ---------- */
+.script-title img { display: block; height: auto; }
+.script-title img[alt="Latest News"] { width: 107px; }
+.script-title img[alt="News"] { width: 46px; margin-left: auto; }
+.home-news .script-title img { margin-bottom: 3px; }
+.home-intro .news { min-height: 2lh; }
+@media (min-width: 821px) { .home-lower { height: 256px; } }   /* reserve only the old block height: the panorama stays where it was, the list runs into its empty top */
+/* research: name and topic list stay in view while reading */
+@media (min-width: 821px) {
+  .research-page .cols > .side { position: sticky; top: var(--top); align-self: start; }
+  .research-page .side .sticky-fig { position: static; }
+  .research-page .fig-stack img { max-height: calc(100vh - 480px); width: auto; max-width: 100%; }
+  .research-page .ch-svg { max-height: calc(100vh - 480px); }
+  .research-page .side .sticky-fig { margin-top: 30px !important; }
+}
+.ch-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ch-svg text { font-family: var(--serif); font-size: 12.5px; fill: var(--ink); }
+.ch-svg line { stroke: var(--ink); stroke-width: .8; stroke-dasharray: 2 2; }
+.ch-fig { margin: 0; }
+/* research overview: the cosmic volume with hover-to-reveal objects */
+.cosmic-vol { position: relative; width: 122%; margin: 1em 0 2em; z-index: 1; }
+.cosmic-vol .cv-base { width: 100%; height: auto; display: block; }
+.cv-spot, .cv-spot:hover { color: var(--ink); }
+.cv-spot { display: block; text-decoration: none; position: absolute; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.cv-pop { position: absolute; inset: 0; display: block; opacity: 0; transform: scale(1); transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .35s; pointer-events: none; z-index: 2; }
+.cv-pop::before { content: ""; position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.97) 62%, rgba(255,255,255,0)); }
+.cv-pop img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+.cv-label { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -4px) scale(calc(1 / var(--k))); transform-origin: 50% 100%; white-space: nowrap; background: var(--paper); padding: 1px 8px; border-radius: 3px; font-size: calc(var(--fs) * .9); line-height: 1.4; }
+.cv-spot:hover, .cv-spot:focus-visible, .cv-spot.is-on { z-index: 5; }
+.cv-spot:hover .cv-pop, .cv-spot:focus-visible .cv-pop, .cv-spot.is-on .cv-pop { opacity: 1; transform: scale(var(--k)); }
+@media (max-width: 820px) { .cosmic-vol { width: 100%; } }
+
+/* ---------- mobile ---------- */
+@media (max-width: 820px) {
+  :root { --gutter: 20px; --top: 22px; --name-w: 200px; }
+  .cols { display: flex; flex-direction: column; gap: 28px; }
+  .cols > .main { width: auto; max-width: none; }
+  .cols > .side { order: -1; align-self: stretch; }
+  .research-page .cols > .side .sticky-fig { display: none; }
+  .home { min-height: 0; }
+  .home-galaxy { position: relative; left: auto; top: auto; margin: 6px auto -24vw; }
+  .home-top { flex-direction: column; }
+  .pano-wrap { margin-top: 0; padding: 0; }
+  .obs-pano { margin: 24px -20px 50px; }
+  .pano-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding: 40px 16px 56px; }
+  .pano { width: 1250px; }
+  .swipe-hint { display: block; text-align: center; color: var(--grey); font-size: 13px; margin: -14px 16px 0; }
+  .home-foot { height: 60px; }
+  .mobile-fig { display: block; margin: 0 0 2em; }
+  .mobile-fig img { margin: 0 auto; max-height: 55vh; width: auto; }
+  .inline-fig, .two-figs { grid-template-columns: 1fr; gap: 12px; }
+  .publications-page .cols { display: flex; }
+  .inline-fig .caption { text-align: left; }
+  .parent-nav { margin-bottom: 10px; }
+  .cv-frame { height: 75vh; }
+  .corner { bottom: 12px; }
+}
+
+/* 0.0.6: Chinese follows the English italics (KingHwa has no italic face, so the browser slants it) */
+html[data-lang="zh"] { font-synthesis: style; }
+/* 0.0.6: presentations — selected talks / posters */
+.pres summary { font-weight: 400; text-decoration: none; }
+.pres summary b { font-weight: 600; }
+.pres summary:hover { color: inherit; }
+.pres summary:hover b { color: var(--grey); }
+.pres .pres-note { margin: 8px 0 0 !important; }
+.pres .pres-view { margin: 6px 0 0 1.6em !important; font-size: calc(var(--fs) * 0.9333); }
+.pres .pres-view a.on { color: var(--grey); }
+.presentations-page .detail b { font-weight: 600; }
+.poster-view { margin-top: 8px; text-align: left; }
+.poster-view[hidden] { display: none; }
+.poster-view .poster-frame { display: block; width: 100%; height: auto; max-height: calc(100vh - var(--top) - 160px); border: 1px solid var(--ink); background: #f6f6f6; }
+.poster-view .poster-open { margin: 8px 0 0 !important; font-size: 13.5px; }
+@media (min-width: 821px) { .presentations-page .cols > .side { position: sticky; top: var(--top); align-self: start; } }
+@media (max-width: 820px) { .pres .poster-view { margin: 12px 0 0 0; } .poster-view .poster-frame { max-height: none; } }
