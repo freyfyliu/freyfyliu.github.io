@@ -290,9 +290,9 @@ ul.press { margin: 0; padding-left: 1.2em; line-height: 1.7; }
   .home-top { flex-direction: column; }
   .pano-wrap { margin-top: 0; padding: 0; }
   .obs-pano { margin: 24px -20px 50px; }
-  .pano-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding: 40px 16px 56px; }
+  .pano-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding: 40px 16px calc(var(--fs) * 2.52 + 26px); }   /* room for the two-line "I'm here" label */
   .pano { width: 1250px; }
-  .swipe-hint { display: block; text-align: center; color: var(--grey); font-size: 13px; margin: -14px 16px 0; }
+  .swipe-hint { display: block; text-align: center; color: var(--grey); font-size: 13px; margin: 0 16px; }
   .home-foot { height: 60px; }
   .mobile-fig { display: block; margin: 0 0 2em; }
   .mobile-fig img { margin: 0 auto; max-height: 55vh; width: auto; }
