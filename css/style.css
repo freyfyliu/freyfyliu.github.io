@@ -487,3 +487,6 @@ html[data-lang="zh"] .pres summary b { font-synthesis: weight style; }
   .w-pn-side { display: none; }
   .w-pn-bottom { display: block; text-align: left; border-top: 1px solid var(--rule); padding-top: 1lh; }
 }
+
+/* 0.0.13: Media coverage text starts at the same height as the Research overview */
+@media (min-width: 821px) { .research-page [data-panel="media"] { padding-top: 66px; } }
