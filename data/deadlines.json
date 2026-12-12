@@ -1,0 +1,15 @@
+{
+  "_note": "Proposal deadlines in UTC. est=1: call not out yet, estimated from the last deadline. every: months between calls, used to roll a passed deadline forward. tz: hours offset used only to show the local date.",
+  "deadlines": [
+    {"name": "VLA", "cycle": "2027B", "time": "2027-02-03T22:00Z", "est": 0, "every": 6, "tz": -5},
+    {"name": "ALMA", "cycle": "Cycle 14", "time": "2027-04-23T15:00Z", "est": 1, "every": 12},
+    {"name": "ESO", "cycle": "P119", "time": "2027-09-22T10:00Z", "est": 1, "every": 12},
+    {"name": "ESO Fast Track", "cycle": "FTC 117B", "time": "2026-12-16T11:00Z", "est": 0, "every": 4},
+    {"name": "JWST", "cycle": "Cycle 7", "time": "2027-10-01T00:00Z", "est": 1, "every": 12, "tz": -5},
+    {"name": "HST", "cycle": "Cycle 35", "time": "2027-04-02T00:00Z", "est": 0, "every": 12, "tz": -5},
+    {"name": "IRAM", "cycle": "Summer 2027", "cycle_zh": "2027 夏季", "time": "2027-03-12T16:00Z", "est": 1, "every": 6},
+    {"name": "JCMT", "cycle": "27B", "time": "2027-04-04T01:00Z", "est": 1, "every": 6},
+    {"name": "Keck (UCO)", "cycle": "2027B", "time": "2027-03-18T00:00Z", "est": 1, "every": 6, "tz": -8},
+    {"name": "SMA", "cycle": "2027–28", "time": "2027-03-04T21:00Z", "est": 1, "every": 12, "tz": -10}
+  ]
+}
