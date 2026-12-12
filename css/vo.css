@@ -5,15 +5,15 @@
 .bt{font-style:italic;font-size:16px;line-height:1.2}
 .bc{font-style:normal;color:var(--grey);font-size:13px}
 .bnum{margin-top:auto;white-space:nowrap;line-height:1}
-.bn{font-size:34px;letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
+.bn{font-size:23px;letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
 .bu{font-size:13px;color:var(--grey);margin:0 5px 0 2px}
-.board.est .bn{color:var(--grey)}
+.board.est .bn{color:var(--grey);font-size:19px}
 .bd{font-size:12px;color:var(--grey);margin-top:6px}
 #pp{margin:.4em 0 2em}
 #pp[hidden],#list[hidden],.vo-meta[hidden]{display:none}
-.pp-top{display:flex;align-items:flex-end;gap:18px}
-.pp-pct{font-size:64px;line-height:.9;font-variant-numeric:lining-nums}
-.pp-pct small{font-size:28px;margin-left:2px}
+.pp-top{display:flex;align-items:baseline;gap:14px}
+.pp-pct{font-size:23px;line-height:1;font-variant-numeric:lining-nums}
+.pp-pct small{font-size:13px;margin-left:2px;color:var(--grey)}
 .pp-meta{color:var(--grey);font-size:13px;line-height:1.5}
 #pp .pbar{display:block;margin:12px 0 8px;width:100%;height:3px;background:var(--rule)}
 #pp .pbar b{display:block;height:100%;background:var(--ink)}
@@ -22,7 +22,7 @@
 .sbt th{text-align:left;font-weight:normal;font-style:italic;border-bottom:1px solid var(--ink);padding:2px 8px 2px 0}
 .sbt td{border-bottom:1px solid var(--rule);padding:3px 8px 3px 0;font-variant-numeric:lining-nums}
 .pp-note{color:var(--grey);font-size:13px;margin-top:.6em}
-@media (max-width:760px){.boards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bn{font-size:28px}.board{min-height:100px;padding:8px 9px}.sbt{font-size:13px}.sbt th:nth-child(4),.sbt td:nth-child(4){display:none}}
+@media (max-width:760px){.boards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bn{font-size:20px}.board.est .bn{font-size:17px}.board{min-height:100px;padding:8px 9px}.sbt{font-size:13px}.sbt th:nth-child(4),.sbt td:nth-child(4){display:none}}
 .vo-tabs{margin:0 0 .4em}
 .vo-tabs+.vo-tabs{margin-top:.2em}
 .vo-tabs svg{width:11px;height:11px;vertical-align:-1px;margin-right:4px;overflow:visible}

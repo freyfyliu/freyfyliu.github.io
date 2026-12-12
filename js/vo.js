@@ -111,7 +111,7 @@ function histSVG(d) { if (!d.hist.length) return "";
   var path = "M" + X(t0).toFixed(1) + "," + Y(0); d.hist.forEach(function (h) { path += "H" + X(Date.parse(h[0])).toFixed(1) + "V" + Y(h[1]).toFixed(1); }); path += "H" + X(t1).toFixed(1);
   var lab = function (t, a) { var x = new Date(t); return '<text x="' + X(t).toFixed(1) + '" y="' + (H-4) + '" font-size="12" fill="var(--grey)" text-anchor="' + a + '">' + pad(x.getUTCDate()) + " " + MON[x.getUTCMonth()] + '</text>'; };
   return '<svg class="hist" viewBox="0 0 ' + W + ' ' + H + '"><line x1="30" y1="' + (H-20) + '" x2="' + (W-10) + '" y2="' + (H-20) + '" stroke="var(--rule)"/><path d="' + path + '" fill="none" stroke="var(--ink)" stroke-width="1.2"/>' +
-    '<text x="' + (X(t1)-4).toFixed(1) + '" y="' + (Y(top)-6).toFixed(1) + '" font-size="13" text-anchor="end" fill="var(--ink)">' + (d.est ? "≈" : "") + top.toFixed(0) + ' h</text>' + lab(Date.parse(d.hist[0][0]), "start") + lab(t1, "end") + '</svg>'; }
+    '<text x="' + (X(t1)-4).toFixed(1) + '" y="' + (Y(top)-6).toFixed(1) + '" font-size="10" text-anchor="end" fill="var(--ink)">' + (d.est ? "≈" : "") + top.toFixed(0) + ' h</text>' + lab(Date.parse(d.hist[0][0]), "start") + lab(t1, "end") + '</svg>'; }
 
 function drawTabs() {
   var items = view === "past" ? [["JWST","JWST"],["ALMA","ALMA"],["VLA","VLA"]] : [["VLA","VLA THISTLE"],["ALMA","ALMA COSMOS 1mm"]];
