@@ -499,3 +499,11 @@ html[data-lang="zh"] .pres summary b { font-synthesis: weight style; }
 .wn-sec::before { content: "· "; }
 .wn-sec:hover { color: var(--ink); text-decoration: underline; }
 @media (max-width: 820px) { .wn-list li { grid-template-columns: 1fr; } }
+
+/* research topic panels (2026-12-13) */
+.rd-papers { margin: 0 0 1lh; padding-left: 1.2em; text-align: left; }
+.rd-papers li { margin-bottom: .6em; }
+@media (min-width: 821px) { .research-page .topic-panel { padding-top: 66px; } }   /* text starts at the Research overview height */
+.dz-fig { margin: 0 0 2lh; }
+.dz-view { width: 100%; aspect-ratio: 31 / 21; background: #000; }
+.dz-fig .caption { text-align: left; }
