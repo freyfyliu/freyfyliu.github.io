@@ -507,3 +507,6 @@ html[data-lang="zh"] .pres summary b { font-synthesis: weight style; }
 .dz-fig { margin: 0 0 2lh; }
 .dz-view { width: 100%; aspect-ratio: 31 / 21; background: #000; }
 .dz-fig .caption { text-align: left; }
+
+.parent-nav li.nav-gap-after { margin-bottom: 1lh; }
+.parent-nav li.nav-gap-before { margin-top: 1lh; }
