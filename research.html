@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=202612130218">
+<link rel="stylesheet" href="css/style.css?v=202612261230">
 </head>
 <body class="">
 <main class="page research-page">
@@ -145,6 +145,8 @@
 <p class="en">One of the first fields I am working on is Abell 3128. Covering about 0.5 square degrees, it was observed with Roman’s Wide Field Instrument and released in December 2026.</p><p class="zh">我最早研究的天区之一是 Abell 3128。它覆盖约 0.5 平方度，由 Roman 的大视场仪器观测，于 2026 年 12 月发布。</p>
 <figure class="dz-fig"><div id="dz-a3128" class="dz-view" role="img" aria-label="Zoomable Roman image of the galaxy cluster Abell 3128"></div><figcaption class="caption"><span class="en">Abell 3128 in Roman’s first images. The field was observed in five imaging bands (F062, F106, F146, F158 and F213) and with the G150 slitless grism, which covers 1.00–1.93 μm. Drag to pan, scroll or pinch to zoom, use the buttons at the bottom left to rotate the image by 90° or mirror it, and the top-right button for full screen. (Image credit: NASA, Caltech/IPAC and STScI.)</span><span class="zh">Roman 首批图像中的 Abell 3128。该天区以五个成像波段（F062、F106、F146、F158 和 F213）以及覆盖 1.00–1.93 μm 的 G150 无缝光栅进行了观测。拖动可平移，滚轮或双指可缩放，左下角按钮可将图像旋转 90° 或左右镜像，右上角按钮可全屏。（图片来源：NASA、Caltech/IPAC 和 STScI。）</span></figcaption></figure>
 <p class="en">The nearby cluster is the most prominent feature in the image, but much of my work focuses on the more distant galaxies behind it. I combine Roman’s optical and near-infrared observations with complementary, longer-wavelength imaging from Spitzer to extend the wavelength coverage. I also cross-check Roman’s early measurements against independent observations from Euclid and Gaia to assess the quality and consistency of the first Roman data products.</p><p class="zh">图像中最显眼的是这个较近的星系团，但我的大部分工作关注它背后更遥远的星系。我把 Roman 的光学和近红外观测与 Spitzer 互补的更长波段成像结合起来，以扩展波长覆盖。我还用 Euclid 和 Gaia 的独立观测交叉检验 Roman 的早期测量，以评估首批 Roman 数据产品的质量和一致性。</p>
+<div class="dz-tabs" role="group" aria-label="Field"><button type="button" data-field="COSMOS" aria-pressed="true">COSMOS</button><span class="bar">|</span><button type="button" data-field="GOODS-S" aria-pressed="false">GOODS-South</button></div>
+<figure class="dz-fig"><div id="dz-deep" class="dz-view" data-api="https://roman-tiles.roman-tiles.workers.dev"><div class="dz-canvas" role="img" aria-label="Zoomable Roman colour image of the selected field"></div><form class="dz-lock"><label for="dz-pw"><span class="en">Enter the password to view this image</span><span class="zh">输入密码后查看图像</span></label><div class="dz-row"><input id="dz-pw" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" required><button type="submit"><span class="en">Open</span><span class="zh">打开</span></button></div><p class="dz-msg" role="status"><span class="en"></span><span class="zh"></span></p></form><div class="dz-info" hidden><span class="dz-bar"></span><span class="dz-coord"></span></div></div><figcaption class="caption"><span class="en">The COSMOS and GOODS-South fields in Roman imaging, at 0.055″ per pixel with north up and east to the left. Blue combines F062 and F087, green F106 and F129, and red F158, F184 and F213, with F146 contributing to the brightness. Switch fields with the buttons above the image; drag to pan, scroll or pinch to zoom. (Data: NASA and STScI. Colour composite: Feng-Yuan Liu.)</span><span class="zh">Roman 成像中的 COSMOS 与 GOODS-South 天区，每像素 0.055″，上北左东。蓝色由 F062 和 F087 合成，绿色由 F106 和 F129 合成，红色由 F158、F184 和 F213 合成，F146 参与亮度。用图像上方的按钮切换天区，拖动可平移，滚轮或双指可缩放。（数据：NASA 和 STScI。彩色合成：刘丰源。）</span></figcaption></figure>
 <p class="en">I am developing photometric catalogues and extracted spectra from these early observations for use by the wider community. If you are interested in using these data for your research, I would be happy to hear from you.</p><p class="zh">我正在根据这些早期观测制作测光星表和抽取的光谱，供更广泛的学界使用。如果你有兴趣在研究中使用这些数据，欢迎联系我。</p>
 </section>
 <section data-panel="ucd" class="justify topic-panel" hidden><p class="lead-title"><span class="en">Ultracool dwarfs in JWST surveys</span><span class="zh">JWST 巡天中的超冷矮星</span></p>
@@ -190,5 +192,6 @@
 <script src="js/site.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/openseadragon@4.1.1/build/openseadragon/openseadragon.min.js"></script>
 <script src="js/deepzoom.js?v=202612130218"></script>
+<script src="js/roman-deep.js?v=202612261230"></script>
 </body>
 </html>
