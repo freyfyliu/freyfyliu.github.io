@@ -534,3 +534,9 @@ html[data-lang="zh"] .pres summary b { font-synthesis: weight style; }
 
 .parent-nav li.nav-gap-after { margin-bottom: 1lh; }
 .parent-nav li.nav-gap-before { margin-top: 1lh; }
+
+/* long article: section headings with extra space above */
+.w-subtitle { margin: 0 0 .3em; text-align: left; font-style: italic; }
+.w-sec { font-size: var(--fs); font-weight: 600; margin: 4lh 0 1lh; line-height: 1.5; text-align: left; }
+.w-ref, .justify .w-ref { margin-bottom: .6lh; text-align: left; overflow-wrap: anywhere; font-size: calc(var(--fs) - 1px); }
+.w-after { color: var(--grey); }
