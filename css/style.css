@@ -520,6 +520,9 @@ html[data-lang="zh"] .pres summary b { font-synthesis: weight style; }
 .dz-tabs button:focus-visible { outline: 1px dotted var(--ink); }
 .dz-tabs .bar { padding: 0 .6em; }
 .dz-canvas { width: 100%; height: 100%; }
+#dz-deep .dz-stack { top: 14px; bottom: auto; }   /* buttons top left, overview bottom left */
+#dz-deep .navigator { border: 1px solid #fff !important; border-radius: 0; margin: 0 0 12px 12px !important; }
+#dz-deep .navigator .displayregion { border-color: #ffd23f !important; box-shadow: 0 0 0 1px #000; }
 .dz-lock { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; color: #fff; text-align: center; }
 .dz-lock[hidden], .dz-info[hidden] { display: none; }
 .dz-row { display: flex; gap: 8px; max-width: 100%; }

@@ -41,11 +41,16 @@
     var b = document.createElement('button'); b.type = 'button'; b.className = 'dz-btn ' + cls; b.title = label; b.setAttribute('aria-label', label); b.innerHTML = svg(d);
     b.addEventListener('click', function (e) { e.stopPropagation(); fn(); }); return b;
   }
+  function navW() { return Math.round(Math.min(170, Math.max(84, el.offsetWidth * 0.27))); }
+  function navH() { var M = FIELDS[field]; return Math.round(navW() * M.height / M.width); }
+  function fitNav() { if (v && v.navigator) { v.navigator.setWidth(navW()); v.navigator.setHeight(navH()); } }
   function build() {
     v = OpenSeadragon({
       element: el.querySelector('.dz-canvas'), showNavigationControl: false, drawer: 'canvas', crossOriginPolicy: false,
       animationTime: 0.6, visibilityRatio: 0.6, constrainDuringPan: true, maxZoomPixelRatio: 4, imageLoaderLimit: 8, maxImageCacheCount: 150,
-      gestureSettingsMouse: { scrollToZoom: true, clickToZoom: false, dblClickToZoom: true }
+      gestureSettingsMouse: { scrollToZoom: true, clickToZoom: false, dblClickToZoom: true },
+      // overview at the bottom left, with a frame around the part on screen
+      showNavigator: true, navigatorPosition: 'BOTTOM_LEFT', navigatorWidth: navW(), navigatorHeight: navH(), navigatorAutoFade: false, navigatorBackground: '#000', navigatorOpacity: 1
     });
     var stack = document.createElement('div'); stack.className = 'dz-stack';
     stack.appendChild(btn('dz-reset', 'Reset view', 'M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5', function () { v.viewport.goHome(); }));
@@ -58,6 +63,7 @@
     });
     v.container.appendChild(info);
     ['open', 'animation', 'resize'].forEach(function (t) { v.addHandler(t, readout); });
+    v.addHandler('resize', fitNav);
     v.addHandler('tile-load-failed', function () { if (pass && !fresh(pass)) lock('old'); });
     v.container.addEventListener('mousemove', function (e) { var r = v.container.getBoundingClientRect(); mouse = new OpenSeadragon.Point(e.clientX - r.left, e.clientY - r.top); readout(); });
     v.container.addEventListener('mouseleave', function () { mouse = null; readout(); });
@@ -71,7 +77,7 @@
     src.tileExists = function (l, x, y) {   // skip empty sky around the mosaic
       var n = TOP - l, k = 8 >> n; return exists.call(this, l, x, y) && (n > 3 || !!has[Math.floor(x / k) + '_' + Math.floor(y / k)]);
     };
-    v.open(src);
+    fitNav(); v.open(src);
   }
   function mark() { tabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.field === field)); }); }
   tabs.forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.field === field) return; field = b.dataset.field; mark(); if (v) { if (fresh(pass)) open(); else lock('old'); } }); });
